@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Crew — daily grind with friends",
+  "version": "0.1.0",
+  "description": "Turn LeetCode into a gym you show up to together. See who's in today, keep your streak alive, and nudge the ones who ghosted.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LeetCode Crew"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": ["https://leetcode.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

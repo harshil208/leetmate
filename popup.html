@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">🔥</span>
+        <span class="brand-name">Crew</span>
+        <span class="brand-sub">daily grind</span>
+      </div>
+      <button id="refresh" class="icon-btn" title="Refresh" aria-label="Refresh">↻</button>
+    </header>
+
+    <main id="view"><!-- rendered by popup.js --></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

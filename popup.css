@@ -1,0 +1,239 @@
+/* ---- tokens ---------------------------------------------------------- */
+:root {
+  --bg:        #14161f;   /* deep indigo-charcoal, not pure black */
+  --surface:   #1c1f2b;   /* card */
+  --surface-2: #232636;   /* raised / hover */
+  --line:      #2b2f40;   /* hairline */
+  --chalk:     #e9e7df;   /* warm off-white, gym-whiteboard chalk */
+  --chalk-dim: #9a9daf;   /* muted label */
+  --chalk-ghost:#636779;  /* not-yet / secondary */
+  --flame:     #fb923c;   /* streak */
+  --flame-hot: #fcd34d;   /* streak highlight */
+  --in:        #34d399;   /* in today */
+  --at-risk:   #f0b23c;   /* streak on the line */
+  --radius:    14px;
+  font-size: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 360px;
+  background: var(--bg);
+  color: var(--chalk);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* ---- topbar ---------------------------------------------------------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; gap: 7px; }
+.brand-mark { font-size: 15px; filter: saturate(1.2); }
+.brand-name {
+  font-weight: 800; letter-spacing: -0.02em; font-size: 15px;
+}
+.brand-sub {
+  font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--chalk-dim);
+}
+.icon-btn {
+  background: transparent; border: 1px solid var(--line); color: var(--chalk-dim);
+  width: 28px; height: 28px; border-radius: 8px; cursor: pointer;
+  font-size: 14px; line-height: 1; transition: color .15s, border-color .15s, transform .3s;
+}
+.icon-btn:hover { color: var(--chalk); border-color: var(--chalk-ghost); }
+.icon-btn.spin { transform: rotate(360deg); }
+
+main { padding: 14px; }
+
+/* ---- hero: TODAY ----------------------------------------------------- */
+.hero {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(251,146,60,.10), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px 16px 14px;
+  margin-bottom: 14px;
+}
+.hero-eyebrow {
+  font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--chalk-dim); margin-bottom: 9px;
+}
+.hero-row { display: flex; align-items: center; gap: 14px; }
+.streak-badge {
+  display: flex; align-items: center; gap: 6px;
+  padding-right: 14px; border-right: 1px solid var(--line);
+}
+.flame-glyph { font-size: 26px; line-height: 1; }
+.streak-num {
+  font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+  color: var(--flame-hot);
+}
+.streak-unit {
+  font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--chalk-dim); margin-top: 3px;
+}
+.hero-status { flex: 1; }
+.hero-status .headline { font-size: 14.5px; font-weight: 650; line-height: 1.25; }
+.hero-status .headline.done { color: var(--in); }
+.hero-status .sub {
+  font-size: 11.5px; color: var(--chalk-dim); margin-top: 4px; line-height: 1.35;
+}
+.hero-status .sub b { color: var(--chalk); font-variant-numeric: tabular-nums; }
+
+/* ---- section label --------------------------------------------------- */
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 2px 8px;
+}
+.section-title {
+  font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--chalk-dim);
+}
+.count-pill {
+  font-size: 10px; color: var(--chalk-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- roster ---------------------------------------------------------- */
+.roster { display: flex; flex-direction: column; gap: 6px; }
+.row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 11px;
+  animation: rise .32s cubic-bezier(.2,.7,.3,1) both;
+}
+.row.me { border-color: #3a3f55; background: var(--surface-2); }
+.row.pending { opacity: .55; }
+
+.status-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: var(--chalk-ghost);
+}
+.status-dot.in {
+  background: var(--in);
+  box-shadow: 0 0 0 3px rgba(52,211,153,.16);
+}
+
+.who { flex: 1; min-width: 0; }
+.who .name {
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.who .name .metag {
+  font-size: 8.5px; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--chalk-ghost); margin-left: 6px; font-weight: 700;
+}
+.who .meta {
+  font-size: 10.5px; color: var(--chalk-dim); margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.who .meta .miss { color: var(--chalk-ghost); }
+
+.streak-chip {
+  display: flex; align-items: center; gap: 3px; flex: none;
+  font-size: 12px; font-variant-numeric: tabular-nums; color: var(--chalk-dim);
+}
+.streak-chip.risk { color: var(--at-risk); font-weight: 700; }
+.streak-chip .f { font-size: 12px; }
+
+.poke {
+  flex: none; border: 1px solid var(--line); background: transparent;
+  color: var(--chalk-dim); border-radius: 8px; padding: 4px 8px;
+  font-size: 10.5px; font-weight: 600; cursor: pointer; letter-spacing: .01em;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.poke:hover { color: var(--flame-hot); border-color: var(--flame); }
+.row-x {
+  flex: none; border: none; background: transparent; color: var(--chalk-ghost);
+  cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 2px 2px 4px;
+  opacity: 0; transition: opacity .15s, color .15s;
+}
+.row:hover .row-x { opacity: 1; }
+.row-x:hover { color: #f16a70; }
+
+/* ---- add friend ------------------------------------------------------ */
+.add {
+  display: flex; gap: 7px; margin-top: 12px;
+}
+.field {
+  flex: 1;
+  background: var(--surface); border: 1px solid var(--line); color: var(--chalk);
+  border-radius: 10px; padding: 9px 11px; font-size: 12.5px; outline: none;
+  transition: border-color .15s;
+}
+.field::placeholder { color: var(--chalk-ghost); }
+.field:focus { border-color: var(--flame); }
+.btn {
+  border: none; border-radius: 10px; padding: 0 14px; font-size: 12.5px;
+  font-weight: 700; cursor: pointer; background: var(--flame); color: #1a1206;
+  transition: filter .15s, opacity .15s;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.inline-err {
+  color: #f16a70; font-size: 11px; margin: 8px 2px 0;
+}
+
+/* ---- footer (you) ---------------------------------------------------- */
+.footer {
+  margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 10.5px; color: var(--chalk-dim);
+}
+.link {
+  background: none; border: none; color: var(--chalk-dim); cursor: pointer;
+  font-size: 10.5px; text-decoration: underline; text-underline-offset: 2px; padding: 0;
+}
+.link:hover { color: var(--chalk); }
+
+/* ---- onboarding ------------------------------------------------------ */
+.onboard { text-align: left; padding: 6px 2px 2px; }
+.onboard h1 {
+  font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 6px;
+}
+.onboard p { font-size: 12px; color: var(--chalk-dim); line-height: 1.45; margin: 0 0 14px; }
+
+/* ---- states ---------------------------------------------------------- */
+.empty {
+  text-align: center; color: var(--chalk-dim); font-size: 12px;
+  padding: 18px 8px; line-height: 1.5;
+}
+.skeleton {
+  height: 46px; border-radius: 11px; margin-bottom: 6px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 200% 100%; animation: shimmer 1.2s infinite;
+}
+
+/* ---- toast ----------------------------------------------------------- */
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translate(-50%, 20px);
+  background: var(--chalk); color: #14161f; font-size: 11.5px; font-weight: 600;
+  padding: 8px 13px; border-radius: 9px; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; max-width: 300px; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- motion ---------------------------------------------------------- */
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes flicker {
+  0%,100% { transform: scale(1) rotate(0); opacity: 1; }
+  50%     { transform: scale(1.08) rotate(-2deg); opacity: .9; }
+}
+.flame-glyph { display: inline-block; animation: flicker 2.4s ease-in-out infinite; transform-origin: 50% 80%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .row, .skeleton, .flame-glyph, .toast, .icon-btn { animation: none !important; transition: none !important; }
+}
