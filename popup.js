@@ -41,7 +41,7 @@ const QUERY = `
 query crewMember($username: String!, $year: Int) {
   matchedUser(username: $username) {
     username
-    profile { userAvatar ranking }
+    profile { realName userAvatar ranking }
     submitStatsGlobal { acSubmissionNum { difficulty count } }
     userCalendar(year: $year) { streak totalActiveDays submissionCalendar }
   }
@@ -79,6 +79,7 @@ async function fetchMember(username, { force = false } = {}) {
 
   const data = {
     username: u.username,
+    realName: (u.profile?.realName || "").trim() || null,
     avatar: u.profile?.userAvatar || null,
     ranking: u.profile?.ranking ?? null,
     solved: all?.count ?? 0,
@@ -227,10 +228,27 @@ async function renderDashboard(store) {
   wireDashboard(store);
 }
 
+function initials(s) {
+  const parts = String(s || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function avatarHTML(m, fallbackLabel) {
+  const inCls = m && !m.error && m.inToday ? "in" : "";
+  const label = (m && (m.realName || m.username)) || fallbackLabel;
+  const fallback = `<span class="ava-fallback">${esc(initials(label))}</span>`;
+  if (m && m.avatar) {
+    return `<span class="ava ${inCls}"><img src="${esc(m.avatar)}" alt="" referrerpolicy="no-referrer" />${fallback}</span>`;
+  }
+  return `<span class="ava ${inCls} noimg">${fallback}</span>`;
+}
+
 function rowHTML(m, name, isMe) {
   if (m && m.error) {
     return `<div class="row pending" data-name="${esc(name)}">
-      <span class="status-dot"></span>
+      ${avatarHTML(m, name)}
       <div class="who"><div class="name">${esc(name)}</div>
         <div class="meta miss">${m.error === "notfound" ? "profile private or not found" : "couldn't load"}</div></div>
       ${isMe ? "" : `<button class="row-x" data-x="${esc(name)}" title="Remove">×</button>`}
@@ -238,15 +256,20 @@ function rowHTML(m, name, isMe) {
   }
   const streak = m.streak || 0;
   const atRisk = !m.inToday && streak >= 3;
-  const meta = m.inToday
-    ? `${m.todayCount} ${m.todayCount === 1 ? "submission" : "submissions"} today · ${m.solved} solved`
-    : `<span class="miss">not in yet</span> · ${m.solved} solved`;
+  const display = m.realName || m.username;
+  const showHandle = m.realName && m.realName.toLowerCase() !== m.username.toLowerCase();
+  const status = m.inToday
+    ? `${m.todayCount} ${m.todayCount === 1 ? "sub" : "subs"} today`
+    : `<span class="miss">not in yet</span>`;
+  const sub = showHandle
+    ? `@${esc(m.username)} · ${status} · ${m.solved} solved`
+    : `${status} · ${m.solved} solved`;
 
   return `<div class="row ${isMe ? "me" : ""}" data-name="${esc(name)}">
-    <span class="status-dot ${m.inToday ? "in" : ""}"></span>
+    ${avatarHTML(m, name)}
     <div class="who">
-      <div class="name">${esc(m.username)}${isMe ? `<span class="metag">you</span>` : ""}</div>
-      <div class="meta num">${meta}</div>
+      <div class="name">${esc(display)}${isMe ? `<span class="metag">you</span>` : ""}</div>
+      <div class="meta num">${sub}</div>
     </div>
     <span class="streak-chip ${atRisk ? "risk" : ""} num"><span class="f">🔥</span>${streak}</span>
     ${!isMe && !m.inToday
@@ -315,6 +338,11 @@ function wireDashboard(store) {
         toast(msg);
       }
     })
+  );
+
+  // avatar fallback: if the photo fails to load, reveal the initials underneath
+  view.querySelectorAll(".ava img").forEach((img) =>
+    img.addEventListener("error", () => { img.style.display = "none"; })
   );
 
   // change "you"
